@@ -125,7 +125,7 @@ const schema = [
       varchar("customerName", 120, true),
       varchar("customerEmail", 254, true),
       varchar("customerPhone", 32),
-      varchar("manageTokenHash", 64, true),
+      varchar("manageKey", 36, true),
     ],
     indexes: [
       { key: "business", type: Idx.Key, columns: ["businessId"] },
@@ -160,7 +160,7 @@ const schema = [
       varchar("stripeCheckoutSessionId", 128),
       varchar("stripePaymentIntentId", 64),
       varchar("gcalEventId", 128),
-      varchar("manageTokenHash", 64, true),
+      varchar("manageKey", 36, true),
       datetime("reminderSentAt"),
     ],
     indexes: [
@@ -169,7 +169,7 @@ const schema = [
       { key: "status_hold", type: Idx.Key, columns: ["status", "holdExpiresAt"] },
       { key: "series", type: Idx.Key, columns: ["seriesId"] },
       { key: "checkout", type: Idx.Key, columns: ["stripeCheckoutSessionId"] },
-      { key: "manage", type: Idx.Key, columns: ["manageTokenHash"] },
+      { key: "manage", type: Idx.Key, columns: ["manageKey"] },
     ],
   },
   {

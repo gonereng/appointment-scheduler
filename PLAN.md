@@ -90,6 +90,15 @@ All tables are server-only (no client permissions). Ownership checks happen
 in server actions, which avoids getting Appwrite permission rules wrong while
 the model is changing.
 
+## Mock mode (until Appwrite is ready)
+
+`DATA_SOURCE=mock` (the default while no `APPWRITE_API_KEY` is set) runs the
+whole app on an in-memory store seeded with two demo businesses. Payments,
+Google Calendar and email are mock providers behind the interfaces in
+`src/lib/booking/providers.ts`. Going live means writing `AppwriteRepo`
+(implements `src/lib/data/repo.ts`), `StripePayments`, `GoogleCalendar` and an
+email notifier, then wiring them in `src/lib/data/index.ts`. No page changes.
+
 ## Integrations: gotchas to plan for
 
 - **Google OAuth verification.** Calendar event scopes are "sensitive";
@@ -116,11 +125,11 @@ the model is changing.
 ## Build order
 
 1. ✅ Project scaffold, slot engine, recurrence, locks, validation (+ tests), Appwrite schema script
-2. Auth + onboarding: business, services, staff, availability CRUD (dashboard)
-3. Public booking page with the slot picker (no payment), holds + locks, $0 deposits
-4. Stripe Connect onboarding, deposit Checkout, webhook, refunds
-5. Recurring series: booking UI, conflict preview, horizon cron, series cancel
-6. Emails (Appwrite Messaging): confirmation, reminder, cancellation; manage link
+2. ✅ (mock data) Dashboard: bookings, services, staff, weekly hours, days off, settings. **Auth still mocked.**
+3. ✅ (mock data) Public booking page, slot picker, holds + locks, deposit flow via mock checkout
+4. Stripe Connect onboarding, real Checkout, webhook, refunds (mock provider in place)
+5. ✅ (mock data) Recurring series: booking UI, conflict preview, horizon cron, cancel "this and following"
+6. Emails via Appwrite Messaging (mock outbox in place); 24h reminder cron; manage link ✅; online reschedule
 7. Google Calendar: OAuth, free/busy, write events; **submit for verification**
 8. Dashboard polish, landing page, beta with 5–10 real businesses (start with one niche)
 
